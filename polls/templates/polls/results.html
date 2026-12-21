@@ -1,5 +1,5 @@
 <h1>{{ question.que_text }}</h1>
-
+<p>Spice level: {{ question.spice_level }}</p>
 <ul>
 {% for choice in question.choice_set.all %}
     <li>{{ choice.choice_text }} -- {{ choice.votes }} vote{{ choice.votes|pluralize }}</li>

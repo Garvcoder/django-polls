@@ -14,6 +14,23 @@ class Question(models.Model):
     def was_published_recently(self):
         return self.pub_date >= timezone.now() - datetime.timedelta(days=1)
 
+    def spice_level(self):
+        choices = self.choice_set.all()
+        total = sum(choice.votes for choice in choices)
+
+        if total == 0:
+            return "no votes yet"
+
+        top = max(choice.votes for choice in choices)
+        share = top / total
+
+        if share >= 0.8:
+            return "everyone agrees, mehhhh"
+        elif share >= 0.6:
+            return "we getting heated"
+        else:
+            return "ahhhh, very spicy!!"
+
 
 class Choice(models.Model):
     que = models.ForeignKey(Question, on_delete = models.CASCADE)
