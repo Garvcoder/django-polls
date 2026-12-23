@@ -1,0 +1,12 @@
+body {
+    background: linear-gradient(135deg, #0f2027, #2c5364);
+    min-height: 100vh;
+    margin: 0;
+    padding: 2rem;
+    font-family: sans-serif;
+    color: white;
+}
+
+li a {
+    color: #9fd3ff;
+}

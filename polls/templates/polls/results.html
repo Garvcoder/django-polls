@@ -1,3 +1,6 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'polls/style.css' %}">
+
 <h1>{{ question.que_text }}</h1>
 <p>Spice level: {{ question.spice_level }}</p>
 <ul>
