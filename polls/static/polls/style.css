@@ -10,3 +10,10 @@ body {
 li a {
     color: #9fd3ff;
 }
+
+.hero {
+    width: 220px;
+    border-radius: 12px;
+    display: block;
+    margin-bottom: 1rem;
+}
