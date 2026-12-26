@@ -10,3 +10,21 @@
 </ul>
 
 <a href="{% url 'polls:detail' question.id %}">Vote again?</a>
+
+<audio id="meme" src="{% static 'polls/audio/grout.mp3' %}"></audio>
+<button type="button" id="play-again">Play again</button>
+
+<script>
+    const meme = document.getElementById("meme");
+    const button = document.getElementById("play-again");
+
+    meme.play().catch(() => {
+        button.textContent = "Play";
+    });
+
+    button.addEventListener("click", () => {
+        meme.currentTime = 0;
+        meme.play();
+        button.textContent = "Play again";
+    });
+</script>
